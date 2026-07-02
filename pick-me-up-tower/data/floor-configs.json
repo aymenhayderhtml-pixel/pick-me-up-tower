@@ -1,0 +1,748 @@
+[
+  {
+    "id": 1,
+    "name": "Floor 1: The Entrance",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_goblin_grunt",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 100,
+    "difficultyMultiplier": 1,
+    "rewards": {
+      "gold": 100,
+      "gems": 5,
+      "exp": 50
+    },
+    "accent": "#4A90D9"
+  },
+  {
+    "id": 2,
+    "name": "Floor 2: The Corridor",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_goblin_grunt",
+        "count": 3
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 120,
+    "difficultyMultiplier": 1,
+    "rewards": {
+      "gold": 200,
+      "gems": 0,
+      "exp": 100
+    },
+    "accent": "#2ECC71"
+  },
+  {
+    "id": 3,
+    "name": "Floor 3: The Armory",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_skeleton_warrior",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 150,
+    "difficultyMultiplier": 1.1,
+    "rewards": {
+      "gold": 300,
+      "gems": 0,
+      "exp": 150
+    },
+    "accent": "#F39C12"
+  },
+  {
+    "id": 4,
+    "name": "Floor 4: The Gathering Dark",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_goblin_grunt",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_skeleton_warrior",
+        "count": 1
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 180,
+    "difficultyMultiplier": 1.2,
+    "rewards": {
+      "gold": 400,
+      "gems": 0,
+      "exp": 200
+    },
+    "accent": "#9B59B6"
+  },
+  {
+    "id": 5,
+    "name": "Floor 5: Goblin King's Throne",
+    "type": "boss",
+    "enemies": [
+      {
+        "templateId": "enemy_goblin_grunt",
+        "count": 2
+      }
+    ],
+    "bossEnemy": "boss_goblin_king",
+    "clearConditions": {
+      "defeatBoss": true
+    },
+    "recommendedPower": 250,
+    "difficultyMultiplier": 1.5,
+    "rewards": {
+      "gold": 1500,
+      "gems": 30,
+      "exp": 500
+    },
+    "accent": "#E74C3C"
+  },
+  {
+    "id": 6,
+    "name": "Floor 6: The Dark Passage",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_skeleton_warrior",
+        "count": 3
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 300,
+    "difficultyMultiplier": 1.5,
+    "rewards": {
+      "gold": 600,
+      "gems": 0,
+      "exp": 300
+    },
+    "accent": "#E67E22"
+  },
+  {
+    "id": 7,
+    "name": "Floor 7: Wolf's Den",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_wolf_shadow",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 350,
+    "difficultyMultiplier": 1.5,
+    "rewards": {
+      "gold": 700,
+      "gems": 5,
+      "exp": 350
+    },
+    "accent": "#3498DB"
+  },
+  {
+    "id": 8,
+    "name": "Floor 8: The Forge",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 1
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 400,
+    "difficultyMultiplier": 1.6,
+    "rewards": {
+      "gold": 800,
+      "gems": 0,
+      "exp": 400
+    },
+    "accent": "#27AE60"
+  },
+  {
+    "id": 9,
+    "name": "Floor 9: Ember Crossing",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_skeleton_warrior",
+        "count": 1
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 450,
+    "difficultyMultiplier": 1.7,
+    "rewards": {
+      "gold": 900,
+      "gems": 0,
+      "exp": 450
+    },
+    "accent": "#4A90D9"
+  },
+  {
+    "id": 10,
+    "name": "Floor 10: The Void Gate",
+    "type": "boss",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 2
+      }
+    ],
+    "bossEnemy": "enemy_iron_golem",
+    "clearConditions": {
+      "defeatBoss": true
+    },
+    "recommendedPower": 600,
+    "difficultyMultiplier": 2.2,
+    "rewards": {
+      "gold": 3000,
+      "gems": 40,
+      "exp": 1000
+    },
+    "accent": "#E91E63"
+  },
+  {
+    "id": 11,
+    "name": "Floor 11: Whispering Depths",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_wolf_shadow",
+        "count": 1
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 700,
+    "difficultyMultiplier": 2.2,
+    "rewards": {
+      "gold": 1100,
+      "gems": 0,
+      "exp": 550
+    },
+    "accent": "#F39C12"
+  },
+  {
+    "id": 12,
+    "name": "Floor 12: Stone Labyrinth",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 1
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 850,
+    "difficultyMultiplier": 2.3,
+    "rewards": {
+      "gold": 1200,
+      "gems": 5,
+      "exp": 600
+    },
+    "accent": "#9B59B6"
+  },
+  {
+    "id": 13,
+    "name": "Floor 13: Gale Corridor",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 3
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 1000,
+    "difficultyMultiplier": 2.4,
+    "rewards": {
+      "gold": 1300,
+      "gems": 0,
+      "exp": 650
+    },
+    "accent": "#1ABC9C"
+  },
+  {
+    "id": 14,
+    "name": "Floor 14: Shadow Court",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 1200,
+    "difficultyMultiplier": 2.5,
+    "rewards": {
+      "gold": 1400,
+      "gems": 0,
+      "exp": 700
+    },
+    "accent": "#E67E22"
+  },
+  {
+    "id": 15,
+    "name": "Floor 15: Abyss Warden",
+    "type": "boss",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 1
+      }
+    ],
+    "bossEnemy": "boss_abyss_warden",
+    "clearConditions": {
+      "defeatBoss": true
+    },
+    "recommendedPower": 1500,
+    "difficultyMultiplier": 3.3,
+    "rewards": {
+      "gold": 4500,
+      "gems": 50,
+      "exp": 1500
+    },
+    "accent": "#FF6B35"
+  },
+  {
+    "id": 16,
+    "name": "Floor 16: Cinder Halls",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 3
+      },
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 1
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 1800,
+    "difficultyMultiplier": 3,
+    "rewards": {
+      "gold": 1600,
+      "gems": 0,
+      "exp": 800
+    },
+    "accent": "#27AE60"
+  },
+  {
+    "id": 17,
+    "name": "Floor 17: Frozen Pass",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_skeleton_warrior",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 2000,
+    "difficultyMultiplier": 3.1,
+    "rewards": {
+      "gold": 1700,
+      "gems": 5,
+      "exp": 850
+    },
+    "accent": "#4A90D9"
+  },
+  {
+    "id": 18,
+    "name": "Floor 18: Iron Bastion",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 3
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 2200,
+    "difficultyMultiplier": 3.2,
+    "rewards": {
+      "gold": 1800,
+      "gems": 0,
+      "exp": 900
+    },
+    "accent": "#2ECC71"
+  },
+  {
+    "id": 19,
+    "name": "Floor 19: Void Rift",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 3
+      },
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 2500,
+    "difficultyMultiplier": 3.4,
+    "rewards": {
+      "gold": 1900,
+      "gems": 0,
+      "exp": 950
+    },
+    "accent": "#F39C12"
+  },
+  {
+    "id": 20,
+    "name": "Floor 20: Frost Tyrant",
+    "type": "boss",
+    "enemies": [
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 2
+      }
+    ],
+    "bossEnemy": "boss_frost_tyrant",
+    "clearConditions": {
+      "defeatBoss": true
+    },
+    "recommendedPower": 3000,
+    "difficultyMultiplier": 4.5,
+    "rewards": {
+      "gold": 6000,
+      "gems": 60,
+      "exp": 2000
+    },
+    "accent": "#FF0040"
+  },
+  {
+    "id": 21,
+    "name": "Floor 21: Ashen Fields",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 4
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 3500,
+    "difficultyMultiplier": 4.5,
+    "rewards": {
+      "gold": 2100,
+      "gems": 0,
+      "exp": 1050
+    },
+    "accent": "#1ABC9C"
+  },
+  {
+    "id": 22,
+    "name": "Floor 22: Howling Chasm",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 3
+      },
+      {
+        "templateId": "enemy_wolf_shadow",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 4000,
+    "difficultyMultiplier": 4.7,
+    "rewards": {
+      "gold": 2200,
+      "gems": 5,
+      "exp": 1100
+    },
+    "accent": "#E67E22"
+  },
+  {
+    "id": 23,
+    "name": "Floor 23: Obsidian Vault",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_void_caller",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 4500,
+    "difficultyMultiplier": 5,
+    "rewards": {
+      "gold": 2300,
+      "gems": 0,
+      "exp": 1150
+    },
+    "accent": "#3498DB"
+  },
+  {
+    "id": 24,
+    "name": "Floor 24: Elemental Conflux",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 2
+      },
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 1
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 5000,
+    "difficultyMultiplier": 5.3,
+    "rewards": {
+      "gold": 2400,
+      "gems": 0,
+      "exp": 1200
+    },
+    "accent": "#27AE60"
+  },
+  {
+    "id": 25,
+    "name": "Floor 25: Storm General",
+    "type": "boss",
+    "enemies": [
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 3
+      },
+      {
+        "templateId": "enemy_void_caller",
+        "count": 2
+      }
+    ],
+    "bossEnemy": "boss_storm_general",
+    "clearConditions": {
+      "defeatBoss": true
+    },
+    "recommendedPower": 6000,
+    "difficultyMultiplier": 6.75,
+    "rewards": {
+      "gold": 7500,
+      "gems": 75,
+      "exp": 2500
+    },
+    "accent": "#DC143C"
+  },
+  {
+    "id": 26,
+    "name": "Floor 26: Dread Maw",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 3
+      },
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 7000,
+    "difficultyMultiplier": 6.5,
+    "rewards": {
+      "gold": 2600,
+      "gems": 5,
+      "exp": 1300
+    },
+    "accent": "#2ECC71"
+  },
+  {
+    "id": 27,
+    "name": "Floor 27: Gravitas Spire",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 3
+      },
+      {
+        "templateId": "enemy_void_caller",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 8000,
+    "difficultyMultiplier": 6.8,
+    "rewards": {
+      "gold": 2700,
+      "gems": 0,
+      "exp": 1350
+    },
+    "accent": "#F39C12"
+  },
+  {
+    "id": 28,
+    "name": "Floor 28: Tempest Gate",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_wind_hunter",
+        "count": 4
+      },
+      {
+        "templateId": "enemy_fire_sprite",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 9000,
+    "difficultyMultiplier": 7,
+    "rewards": {
+      "gold": 2800,
+      "gems": 5,
+      "exp": 1400
+    },
+    "accent": "#9B59B6"
+  },
+  {
+    "id": 29,
+    "name": "Floor 29: Void Catacombs",
+    "type": "normal",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 4
+      },
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 2
+      }
+    ],
+    "clearConditions": {
+      "killAll": true
+    },
+    "recommendedPower": 10000,
+    "difficultyMultiplier": 7.2,
+    "rewards": {
+      "gold": 2900,
+      "gems": 0,
+      "exp": 1450
+    },
+    "accent": "#1ABC9C"
+  },
+  {
+    "id": 30,
+    "name": "Floor 30: The Abyss Lord",
+    "type": "boss",
+    "enemies": [
+      {
+        "templateId": "enemy_void_caller",
+        "count": 3
+      },
+      {
+        "templateId": "enemy_iron_golem",
+        "count": 2
+      }
+    ],
+    "bossEnemy": "boss_abyss_lord",
+    "clearConditions": {
+      "defeatBoss": true
+    },
+    "recommendedPower": 12000,
+    "difficultyMultiplier": 9.75,
+    "rewards": {
+      "gold": 9000,
+      "gems": 100,
+      "exp": 3000
+    },
+    "accent": "#FF4500"
+  }
+]

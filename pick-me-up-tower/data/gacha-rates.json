@@ -1,0 +1,8 @@
+{
+  "standard": {
+    "weights": { "1": 0.50, "2": 0.30, "3": 0.15, "4": 0.04, "5": 0.01 },
+    "pity4Star": { "interval": 50, "guaranteedRarity": 4 },
+    "pity5Star": { "interval": 100, "guaranteedRarity": 5 },
+    "cost": { "gold": 100, "gems": 300 }
+  }
+}

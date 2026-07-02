@@ -1,0 +1,104 @@
+#screen-hub {
+  flex-direction: row;
+  background: radial-gradient(circle at 70% 50%, var(--color-bg-surface) 0%, var(--color-bg-deep) 60%, var(--color-bg-void) 100%);
+  padding: 0;
+}
+.hub-sidebar {
+  width: 280px;
+  background: var(--color-bg-surface);
+  border-right: 1px solid var(--color-bg-elevated);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) 0;
+  flex-shrink: 0;
+}
+.hub-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+}
+.hub-nav__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: transparent;
+  border: none;
+  border-left: 4px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  text-align: left;
+  padding: var(--space-4) var(--space-4);
+  min-height: 64px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hub-nav__item:hover, .hub-nav__item.active {
+  color: var(--color-gold-light);
+  background: rgba(255, 215, 0, 0.05);
+  border-left-color: var(--color-gold);
+}
+.hub-currency {
+  padding: var(--space-6);
+  border-top: 1px solid var(--color-bg-elevated);
+}
+.currency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+.currency-item:last-child { margin-bottom: 0; }
+.currency-item__label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+}
+.currency-item__value {
+  font-family: var(--font-family-mono);
+  color: var(--color-gold-light);
+  font-size: var(--text-xl);
+}
+.hub-main {
+  flex: 1;
+  padding: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.hub-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  flex: 1;
+}
+.stat-card {
+  background: var(--color-bg-base);
+  border: 1px solid var(--color-bg-surface);
+  border-radius: 8px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.stat-card__label {
+  font-family: var(--font-family-display);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+.stat-card__value {
+  font-family: var(--font-family-mono);
+  color: var(--color-gold-light);
+  font-size: var(--text-5xl);
+  font-weight: 600;
+}

@@ -1,0 +1,8 @@
+#screen-settings { background: var(--color-bg-deep); padding: 0; }
+.settings-container { flex: 1; padding: var(--space-12); display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
+.settings-section { width: 100%; max-width: 600px; background: var(--color-bg-surface); border: 1px solid var(--color-bg-elevated); border-radius: 8px; overflow: hidden; }
+.settings-section__title { font-family: var(--font-family-display); color: var(--color-gold); font-size: var(--text-base); text-transform: uppercase; letter-spacing: 0.1em; padding: var(--space-3) var(--space-4); background: var(--color-bg-base); border-bottom: 1px solid var(--color-bg-elevated); }
+.settings-section__content { padding: var(--space-4); display: flex; gap: var(--space-3); }
+.settings-about { flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-6); }
+.settings-game-name { font-family: var(--font-family-display); font-size: var(--text-xl); color: var(--color-text-primary); }
+.settings-version { font-family: var(--font-family-mono); font-size: var(--text-sm); color: var(--color-text-muted); }

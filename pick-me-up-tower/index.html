@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#050508">
+  <meta name="description" content="Pick Me Up, Infinite Gacha — Tower Prototype">
+  <title>Pick Me Up — Tower Prototype</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens/title.css">
+  <link rel="stylesheet" href="css/screens/hub.css">
+  <link rel="stylesheet" href="css/screens/tower-select.css">
+  <link rel="stylesheet" href="css/screens/party-select.css">
+  <link rel="stylesheet" href="css/screens/summon.css">
+  <link rel="stylesheet" href="css/screens/roster.css">
+  <link rel="stylesheet" href="css/screens/combat.css">
+  <link rel="stylesheet" href="css/screens/victory.css">
+  <link rel="stylesheet" href="css/screens/defeat.css">
+  <link rel="stylesheet" href="css/screens/settings.css">
+
+  <style>
+    body { background: #050508; }
+    #app { opacity: 0; }
+    #app.ready { opacity: 1; transition: opacity 0.3s ease; }
+  </style>
+</head>
+<body>
+  <div id="app" class="ready">
+
+    <!-- ═══ LOADING ═══ -->
+    <div id="loading-screen" class="screen active">
+      <div class="loading-container">
+        <div class="loading-bar">
+          <div id="loading-fill" class="loading-bar__fill"></div>
+        </div>
+        <div id="loading-text" class="loading-text">Loading... 0%</div>
+      </div>
+    </div>
+
+    <!-- ═══ TITLE ═══ -->
+    <div id="screen-title" class="screen">
+      <div class="title-bg"></div>
+      <div class="title-content">
+        <h1 class="game-title">Pick Me Up</h1>
+        <div class="title-actions">
+          <button id="btn-continue" class="btn btn--primary">Continue</button>
+          <button id="btn-new-game" class="btn btn--secondary">New Game</button>
+        </div>
+      </div>
+      <div id="modal-new-game" class="modal-overlay">
+        <div class="modal-content">
+          <h2 style="font-family:var(--font-family-display);color:var(--color-gold);margin-bottom:var(--space-4)">Start New Game?</h2>
+          <p style="color:var(--color-text-secondary);margin-bottom:var(--space-6)">Starting a new game will overwrite your current progress. Are you sure you want to continue?</p>
+          <div style="display:flex;justify-content:flex-end;gap:var(--space-4)">
+            <button id="btn-confirm-new-game" class="btn btn--danger">Confirm</button>
+            <button id="btn-cancel-new-game" class="btn btn--ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ HUB ═══ -->
+    <div id="screen-hub" class="screen">
+      <aside class="hub-sidebar">
+        <nav class="hub-nav">
+          <button id="btn-tower" class="hub-nav__item" aria-label="Navigate to Tower">
+            <span class="hub-nav__icon">⚔️</span>
+            <span class="hub-nav__label">Enter Tower</span>
+          </button>
+          <button id="btn-roster" class="hub-nav__item" aria-label="Navigate to Roster">
+            <span class="hub-nav__icon">👥</span>
+            <span class="hub-nav__label">Roster</span>
+          </button>
+          <button id="btn-summon" class="hub-nav__item" aria-label="Navigate to Summon">
+            <span class="hub-nav__icon">✨</span>
+            <span class="hub-nav__label">Summon</span>
+          </button>
+          <button id="btn-settings" class="hub-nav__item" aria-label="Navigate to Settings">
+            <span class="hub-nav__icon">⚙️</span>
+            <span class="hub-nav__label">Settings</span>
+          </button>
+        </nav>
+        <div class="hub-currency">
+          <div class="currency-item">
+            <span class="currency-item__label">Gold</span>
+            <span id="hub-gold" class="currency-item__value">0</span>
+          </div>
+          <div class="currency-item">
+            <span class="currency-item__label">Gems</span>
+            <span id="hub-gems" class="currency-item__value">0</span>
+          </div>
+        </div>
+      </aside>
+      <main class="hub-main">
+        <div class="hub-stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__label">Current Floor</div>
+            <div id="hub-current-floor" class="stat-card__value">1</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Heroes Alive</div>
+            <div id="hub-hero-count" class="stat-card__value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Highest Floor</div>
+            <div id="hub-highest-floor" class="stat-card__value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Total Summons</div>
+            <div id="hub-total-summons" class="stat-card__value">0</div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ═══ TOWER SELECT ═══ -->
+    <div id="screen-tower-select" class="screen">
+      <div class="top-bar">
+        <button class="top-bar__back btn btn--ghost" aria-label="Back to Hub">← Back</button>
+        <div class="top-bar__title">Select Floor</div>
+        <div id="tower-progress-info" class="top-bar__info"></div>
+      </div>
+      <div class="tower-layout">
+        <div class="tower-list-wrapper">
+          <div id="tower-list"></div>
+        </div>
+        <div class="tower-detail-panel">
+          <div class="detail-header">
+            <h2 id="detail-name" class="detail-header__name">Select a Floor</h2>
+            <div class="detail-header__tags">
+              <span id="detail-badge" class="detail-badge detail-badge--normal">Normal</span>
+              <span id="detail-difficulty" class="detail-difficulty"></span>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-stat">
+              <span class="detail-stat__label">Recommended Power</span>
+              <span id="detail-power" class="detail-stat__value">0</span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat__label">Gold Reward</span>
+              <span id="detail-gold" class="detail-stat__value">0</span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat__label">XP Reward</span>
+              <span id="detail-xp" class="detail-stat__value">0</span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat__label">Gems</span>
+              <span id="detail-gems" class="detail-stat__value">0</span>
+            </div>
+          </div>
+          <div class="detail-enemies">
+            <div class="detail-enemies__title">Enemy Composition</div>
+            <div id="detail-enemies" class="detail-enemies__list"></div>
+          </div>
+          <button id="btn-enter-floor" class="btn btn--primary detail-enter-btn" disabled>Enter Floor</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PARTY SELECT ═══ -->
+    <div id="screen-party-select" class="screen">
+      <div class="top-bar">
+        <button class="top-bar__back btn btn--ghost" aria-label="Back to Tower Select">← Back</button>
+        <div class="top-bar__title">Party Select</div>
+      </div>
+      <div class="party-layout">
+        <div class="party-left-panel">
+          <div class="party-floor-header">
+            <h2 id="party-floor-name">Floor</h2>
+            <p id="party-floor-info">Normal Floor</p>
+            <span id="party-floor-power">Recommended: 0</span>
+          </div>
+          <div id="party-power-compare" class="party-power-compare">
+            <div class="party-power-labels">
+              <span id="party-power-current">Party Power: 0</span>
+              <span id="party-power-percent">0%</span>
+            </div>
+            <div class="party-power-bar">
+              <div id="party-power-fill" class="party-power-fill"></div>
+            </div>
+          </div>
+          <button id="btn-enter-combat" class="btn btn--primary" disabled>Enter Combat</button>
+          <div id="party-slots" class="party-slots-grid"></div>
+        </div>
+        <div class="party-right-panel">
+          <h3 class="party-roster__title">Available Heroes</h3>
+          <div id="party-roster"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SUMMON ═══ -->
+    <div id="screen-summon" class="screen">
+      <div class="top-bar">
+        <button class="top-bar__back btn btn--ghost" aria-label="Back to Hub">← Back</button>
+        <div class="top-bar__title">Summon</div>
+      </div>
+      <div class="summon-layout">
+        <aside class="summon-sidebar">
+          <div class="summon-currency-box">
+            <div class="summon-currency-row">
+              <span class="label">Gold</span>
+              <span id="summon-gold" class="value">0</span>
+            </div>
+            <div class="summon-currency-row">
+              <span class="label">Gems</span>
+              <span id="summon-gems" class="value">0</span>
+            </div>
+          </div>
+          <div class="summon-pity-box">
+            <h3 class="summon-box-title">Pity Counters</h3>
+            <div class="pity-row">
+              <span class="label">4★ Guaranteed</span>
+              <span id="summon-pity4" class="value">0/50</span>
+            </div>
+            <div class="pity-row">
+              <span class="label">5★ Guaranteed</span>
+              <span id="summon-pity5" class="value">0/100</span>
+            </div>
+            <div class="pity-row">
+              <span class="label">Total Summons</span>
+              <span id="summon-total" class="value">0</span>
+            </div>
+          </div>
+        </aside>
+        <main class="summon-center">
+          <div class="summon-actions">
+            <button id="btn-summon-single" class="btn btn--primary">
+              <span class="summon-btn-title">Single Summon</span>
+              <span class="summon-btn-cost">100 🪙</span>
+            </button>
+            <button id="btn-summon-multi" class="btn btn--secondary">
+              <span class="summon-btn-title">Multi Summon (10+1)</span>
+              <span class="summon-btn-cost">300 💎</span>
+            </button>
+          </div>
+          <div id="summon-result" class="summon-result-stage"></div>
+        </main>
+        <aside class="summon-pool">
+          <h3 class="summon-box-title">Summon Pool</h3>
+          <div class="summon-pool-rarity" data-rarity="5">5★ Heroes</div>
+          <div class="summon-pool-rarity" data-rarity="4">4★ Heroes</div>
+          <div class="summon-pool-rarity" data-rarity="3">3★ Heroes</div>
+          <div class="summon-pool-rarity" data-rarity="2">2★ Heroes</div>
+          <div class="summon-pool-rarity" data-rarity="1">1★ Heroes</div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ═══ ROSTER ═══ -->
+    <div id="screen-roster" class="screen">
+      <div class="top-bar">
+        <button class="top-bar__back btn btn--ghost" aria-label="Back to Hub">← Back</button>
+        <div class="top-bar__title">Roster</div>
+        <span id="roster-count" class="roster-count">0 heroes</span>
+      </div>
+      <div class="roster-filters">
+        <div class="filter-group">
+          <label for="roster-sort">Sort By</label>
+          <select id="roster-sort" class="filter-select">
+            <option value="level">Level</option>
+            <option value="rarity">Rarity</option>
+            <option value="name">Name</option>
+            <option value="power">Power</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="roster-order">Order</label>
+          <select id="roster-order" class="filter-select">
+            <option value="desc">Descending</option>
+            <option value="asc">Ascending</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="roster-filter-rarity">Rarity</label>
+          <select id="roster-filter-rarity" class="filter-select">
+            <option value="all">All</option>
+            <option value="1">1★</option>
+            <option value="2">2★</option>
+            <option value="3">3★</option>
+            <option value="4">4★</option>
+            <option value="5">5★</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="roster-filter-class">Class</label>
+          <select id="roster-filter-class" class="filter-select">
+            <option value="all">All</option>
+            <option value="Warrior">Warrior</option>
+            <option value="Mage">Mage</option>
+            <option value="Rogue">Rogue</option>
+            <option value="Cleric">Cleric</option>
+            <option value="Ranger">Ranger</option>
+            <option value="Knight">Knight</option>
+            <option value="Paladin">Paladin</option>
+            <option value="Assassin">Assassin</option>
+            <option value="Warlock">Warlock</option>
+            <option value="Bard">Bard</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="roster-filter-element">Element</label>
+          <select id="roster-filter-element" class="filter-select">
+            <option value="all">All</option>
+            <option value="fire">Fire</option>
+            <option value="water">Water</option>
+            <option value="wind">Wind</option>
+            <option value="earth">Earth</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+      <div id="roster-grid" class="roster-grid"></div>
+
+      <div id="modal-inspect-overlay" class="modal-overlay">
+        <div id="modal-inspect-content" class="modal-content inspect-content"></div>
+        <button id="modal-inspect-close" class="btn btn--ghost modal-close-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- ═══ COMBAT ═══ -->
+    <div id="screen-combat" class="screen">
+      <div class="combat-top-bar">
+        <span class="combat-floor">Floor <span id="combat-floor-number">1</span></span>
+        <div class="combat-controls">
+          <button id="combat-speed" class="btn btn--ghost">1x</button>
+          <button id="combat-pause" class="btn btn--ghost">⏸</button>
+        </div>
+      </div>
+      <div id="combat-initiative" class="combat-initiative"></div>
+      <div id="combat-battlefield" class="combat-battlefield">
+        <div id="combat-heroes" class="combat-side combat-heroes"></div>
+        <div class="combat-divider"></div>
+        <div id="combat-enemies" class="combat-side combat-enemies"></div>
+      </div>
+      <div class="combat-bottom-bar">
+        <div id="combat-master-skills" class="combat-master-skills">
+          <button id="ms-heal" data-ms="heal" class="btn btn--secondary">
+            <span class="ms-count">3</span> Heal
+          </button>
+          <button id="ms-buff" data-ms="buff" class="btn btn--secondary">
+            <span class="ms-count">2</span> Buff
+          </button>
+          <button id="ms-retreat" data-ms="retreat" class="btn btn--secondary">
+            <span class="ms-count">1</span> Retreat
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VICTORY ═══ -->
+    <div id="screen-victory" class="screen">
+      <div class="victory-container">
+        <div class="victory-header">
+          <h1 class="victory-title">Floor <span id="victory-floor">0</span> Cleared!</h1>
+        </div>
+        <div class="victory-rewards">
+          <div class="reward-card">
+            <span class="reward-icon">🪙</span>
+            <span class="reward-label">Gold</span>
+            <span class="reward-value" id="victory-reward-gold">0</span>
+          </div>
+          <div class="reward-card">
+            <span class="reward-icon">💎</span>
+            <span class="reward-label">Gems</span>
+            <span class="reward-value" id="victory-reward-gems">0</span>
+          </div>
+          <div class="reward-card">
+            <span class="reward-icon">✨</span>
+            <span class="reward-label">EXP</span>
+            <span class="reward-value" id="victory-reward-exp">0</span>
+          </div>
+        </div>
+        <div class="victory-first-clear">
+          <span id="victory-first-clear">★ First Clear Bonus! ★</span>
+        </div>
+        <div class="victory-survivors-section">
+          <h3 class="victory-section-title">Survivors</h3>
+          <div id="victory-survivors" class="victory-survivors-grid"></div>
+        </div>
+        <div class="victory-actions">
+          <button id="btn-next-floor" class="btn btn--primary">Next Floor</button>
+          <button id="btn-victory-hub" class="btn btn--ghost">Return to Hub</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ DEFEAT ═══ -->
+    <div id="screen-defeat" class="screen">
+      <div class="defeat-header">
+        <h1 class="defeat-title">Defeat on Floor <span id="defeat-floor">0</span></h1>
+      </div>
+      <div class="defeat-layout">
+        <div class="defeat-column">
+          <h3 class="defeat-column__title">Fallen Heroes</h3>
+          <div id="defeat-fallen" class="defeat-list"></div>
+        </div>
+        <div class="defeat-column">
+          <h3 class="defeat-column__title">Survivors</h3>
+          <div id="defeat-survivors" class="defeat-list"></div>
+        </div>
+      </div>
+      <div id="defeat-wipe-warning" class="defeat-wipe-warning hidden">Total Party Wipe</div>
+      <div class="defeat-footer">
+        <label class="defeat-checkbox-label">
+          <input type="checkbox" id="defeat-checkbox">
+          I understand these heroes cannot be recovered.
+        </label>
+        <button id="btn-defeat-continue" class="btn btn--danger" disabled>Continue</button>
+      </div>
+    </div>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <div id="screen-settings" class="screen">
+      <div class="top-bar">
+        <button class="top-bar__back btn btn--ghost" aria-label="Back to Hub">← Back</button>
+        <div class="top-bar__title">Settings</div>
+      </div>
+      <div class="settings-container">
+        <div class="settings-section">
+          <h3 class="settings-section__title">Save Management</h3>
+          <div class="settings-section__content">
+            <button id="btn-export-save" class="btn btn--secondary">Export Save</button>
+            <button id="btn-import-save" class="btn btn--secondary">Import Save</button>
+            <button id="btn-reset-save" class="btn btn--danger">Delete All Data</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3 class="settings-section__title">About</h3>
+          <div class="settings-section__content settings-about">
+            <span class="settings-game-name">Pick Me Up</span>
+            <span class="settings-version">v1.0.0 — Prototype</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TOAST ═══ -->
+    <div id="toast" class="toast"></div>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

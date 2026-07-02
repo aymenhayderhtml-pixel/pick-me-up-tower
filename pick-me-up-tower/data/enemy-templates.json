@@ -1,0 +1,17 @@
+[
+  {"id":"enemy_goblin_grunt","name":"Goblin Grunt","level":1,"stats":{"hp":50,"atk":15,"def":8,"spd":12},"element":"earth","skills":["skill_basic_attack"],"isBoss":false,"floorRange":[1,5]},
+  {"id":"enemy_skeleton_warrior","name":"Skeleton Warrior","level":3,"stats":{"hp":60,"atk":20,"def":12,"spd":14},"element":"dark","skills":["skill_basic_attack","skill_shadow_strike"],"isBoss":false,"floorRange":[3,10]},
+  {"id":"enemy_wolf_shadow","name":"Shadow Wolf","level":5,"stats":{"hp":45,"atk":28,"def":6,"spd":22},"element":"dark","skills":["skill_basic_attack"],"isBoss":false,"floorRange":[5,12]},
+  {"id":"enemy_fire_sprite","name":"Fire Sprite","level":6,"stats":{"hp":35,"atk":32,"def":4,"spd":25},"element":"fire","skills":["skill_basic_attack","skill_arcane_bolt"],"isBoss":false,"floorRange":[6,20]},
+  {"id":"enemy_iron_golem","name":"Iron Golem","level":8,"stats":{"hp":120,"atk":18,"def":30,"spd":8},"element":"earth","skills":["skill_basic_attack","skill_holy_shield"],"isBoss":false,"floorRange":[8,28]},
+  {"id":"enemy_void_caller","name":"Void Caller","level":10,"stats":{"hp":55,"atk":35,"def":10,"spd":20},"element":"dark","skills":["skill_basic_attack","skill_void_blast","skill_life_drain"],"isBoss":false,"floorRange":[10,30]},
+  {"id":"enemy_wind_hunter","name":"Wind Hunter","level":12,"stats":{"hp":50,"atk":38,"def":8,"spd":30},"element":"wind","skills":["skill_basic_attack","skill_power_shot","skill_wind_arrow"],"isBoss":false,"floorRange":[12,30]},
+  {"id":"enemy_shade_reaper","name":"Shade Reaper","level":14,"stats":{"hp":65,"atk":40,"def":14,"spd":28},"element":"dark","skills":["skill_basic_attack","skill_shadow_strike","skill_death_mark"],"isBoss":false,"floorRange":[16,30]},
+  {"id":"enemy_crystal_sentinel","name":"Crystal Sentinel","level":16,"stats":{"hp":140,"atk":22,"def":35,"spd":10},"element":"earth","skills":["skill_basic_attack","skill_holy_shield","skill_sacred_strike"],"isBoss":false,"floorRange":[18,30]},
+  {"id":"enemy_inferno_spawn","name":"Inferno Spawn","level":18,"stats":{"hp":60,"atk":45,"def":10,"spd":24},"element":"fire","skills":["skill_basic_attack","skill_arcane_bolt","skill_frost_nova"],"isBoss":false,"floorRange":[21,30]},
+  {"id":"boss_goblin_king","name":"Goblin King","level":10,"stats":{"hp":300,"atk":40,"def":25,"spd":18},"element":"earth","skills":["skill_basic_attack","skill_holy_shield","skill_war_song"],"isBoss":true,"floorRange":[5,5]},
+  {"id":"boss_abyss_warden","name":"Abyss Warden","level":20,"stats":{"hp":800,"atk":65,"def":40,"spd":25},"element":"dark","skills":["skill_basic_attack","skill_void_blast","skill_life_drain","skill_abyss_curse"],"isBoss":true,"floorRange":[15,15]},
+  {"id":"boss_frost_tyrant","name":"Frost Tyrant","level":25,"stats":{"hp":1500,"atk":90,"def":55,"spd":30},"element":"water","skills":["skill_basic_attack","skill_holy_shield","skill_frost_nova","skill_sacred_strike"],"isBoss":true,"floorRange":[20,20]},
+  {"id":"boss_storm_general","name":"Storm General","level":30,"stats":{"hp":2500,"atk":120,"def":70,"spd":40},"element":"wind","skills":["skill_basic_attack","skill_power_shot","skill_wind_arrow","skill_war_song"],"isBoss":true,"floorRange":[25,25]},
+  {"id":"boss_abyss_lord","name":"Abyss Lord","level":35,"stats":{"hp":4000,"atk":150,"def":90,"spd":50},"element":"dark","skills":["skill_basic_attack","skill_void_blast","skill_life_drain","skill_abyss_curse","skill_death_mark"],"isBoss":true,"floorRange":[30,30]}
+]

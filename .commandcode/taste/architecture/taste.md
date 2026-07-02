@@ -1,0 +1,12 @@
+# architecture
+- Design mobile-first with 375px base width and 44px minimum touch targets. Confidence: 0.80
+- Prioritize clean architecture and maintainability over shortcuts or speed. Confidence: 0.80
+- Keep every system modular and data-driven; avoid unnecessary complexity. Confidence: 0.80
+- Separate game engines from renderers: engines emit gameplay events only, separate renderers subscribe and handle all DOM/visual updates. Confidence: 0.85
+- Use requestAnimationFrame with a fixed timestep accumulator for game loops instead of setInterval. Confidence: 0.85
+- Route all stat calculations through a single pipeline function, structured with placeholder stages for future systems (equipment → artifacts → buffs → temp effects). Confidence: 0.80
+- Execute skills generically via a data-driven effect handler lookup table; never hardcode skill-specific logic in combat. Confidence: 0.85
+- Combat engines should write to GameState only at boundaries (start, end, death, rewards); use a dedicated transient CombatState for per-tick state. Confidence: 0.80
+- Combat should emit events for deaths; a controller/service layer orchestrates the post-combat flow (HeroSystem.killHero() → Save → GameState update → navigate to screen), never let UI screens own game logic. Confidence: 0.85
+- Never use the DOM as a source of truth for game state; always store state in dedicated state objects (CombatState, GameState) and have the renderer reflect it, never read state back from HTML elements. Confidence: 0.85
+- Screens must never import other screens directly; use NavigationSystem as the sole communication layer by passing parameters via navigation.goTo() and retrieving them in the target screen. Confidence: 0.80

@@ -1,0 +1,76 @@
+:root {
+  --color-bg-void: #050508;
+  --color-bg-deep: #0a0a0f;
+  --color-bg-base: #12121a;
+  --color-bg-surface: #1a1a2e;
+  --color-bg-elevated: #242440;
+  --color-bg-overlay: rgba(5, 5, 8, 0.85);
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b0;
+  --color-text-muted: #808090;
+  --color-text-inverse: #0a0a0f;
+
+  --color-gold: #ffd700;
+  --color-gold-light: #ffec8b;
+  --color-gold-dark: #b8860b;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #ef4444;
+  --color-info: #60a5fa;
+  --color-critical: #dc2626;
+
+  --color-rarity-1: #9ca3af;
+  --color-rarity-2: #4ade80;
+  --color-rarity-3: #60a5fa;
+  --color-rarity-4: #c084fc;
+  --color-rarity-5: #ffd700;
+
+  --color-fire: #ef4444;
+  --color-water: #3b82f6;
+  --color-wind: #22c55e;
+  --color-earth: #a16207;
+  --color-light: #fbbf24;
+  --color-dark: #7c3aed;
+
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-family-display: 'Cinzel', 'Playfair Display', serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --touch-target-min: 44px;
+  --z-bg: 0;
+  --z-content: 10;
+  --z-floating: 20;
+  --z-modal: 30;
+  --z-toast: 40;
+  --z-loading: 50;
+  --z-critical: 60;
+
+  --ui-fast: 0.2s;
+  --ui-med: 0.35s;
+  --ui-slow: 1.8s;
+}

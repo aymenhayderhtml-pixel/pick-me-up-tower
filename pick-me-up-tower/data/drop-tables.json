@@ -1,0 +1,18 @@
+[
+  {
+    "id": "floor_rewards",
+    "entries": [
+      { "itemId": "gold", "chance": 1.0, "min": 100, "max": 100 },
+      { "itemId": "gems", "chance": 0.1, "min": 5, "max": 10 },
+      { "itemId": "exp", "chance": 1.0, "min": 50, "max": 50 }
+    ]
+  },
+  {
+    "id": "boss_rewards",
+    "entries": [
+      { "itemId": "gold", "chance": 1.0, "min": 300, "max": 300 },
+      { "itemId": "gems", "chance": 1.0, "min": 20, "max": 50 },
+      { "itemId": "exp", "chance": 1.0, "min": 150, "max": 150 }
+    ]
+  }
+]
